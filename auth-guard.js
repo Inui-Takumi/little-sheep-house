@@ -1,4 +1,4 @@
-import { isSupabaseConfigured, onStoredSessionCleared, signOutOfHouse, supabase } from "./supabase-client.js";
+import { isSupabaseConfigured, onStoredSessionCleared, signOutOfHouse, supabase } from "./supabase-client.js?v=2";
 
 const loading = document.getElementById("auth-loading");
 const accountButton = document.getElementById("account-button");

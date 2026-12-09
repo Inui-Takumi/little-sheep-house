@@ -4,7 +4,7 @@ import path from "node:path";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (file) => readFile(path.join(root, file), "utf8");
-const [index, home, auth, guard, client, migration, config, readme] = await Promise.all([
+const [index, home, auth, guard, client, migration, config, readme, bundledSdk] = await Promise.all([
   read("index.html"),
   read("home.html"),
   read("auth.js"),
@@ -12,15 +12,17 @@ const [index, home, auth, guard, client, migration, config, readme] = await Prom
   read("supabase-client.js"),
   read("supabase/migrations/202610180001_two_account_auth.sql"),
   read("supabase-config.js"),
-  read("README.md")
+  read("README.md"),
+  read("assets/supabase-2.118.0.js")
 ]);
 
 const checks = [
-  [index.includes('src="./auth.js"'), "登录页加载 auth.js"],
-  [home.includes('src="./auth-guard.js"'), "主页在故事脚本前加载认证守卫"],
+  [index.includes('import("./auth.js?v=2")'), "登录页加载 auth.js"],
+  [index.match(/<button class="submit-button" type="submit" disabled>/g)?.length === 4, "认证脚本加载前禁用四个表单的提交"],
+  [home.includes('src="./auth-guard.js?v=2"'), "主页在故事脚本前加载认证守卫"],
   [!home.includes('src="./script.js"'), "主页不直接加载故事脚本"],
   [guard.includes('script.src = "./script.js"'), "认证通过后才加载故事脚本"],
-  [client.includes("@supabase/supabase-js@2.118.0"), "Supabase JS 版本固定为 2.118.0"],
+  [client.includes('from "./assets/supabase-2.118.0.js"') && bundledSdk.includes("@supabase/supabase-js 2.118.0"), "页面从本站加载固定版本的 Supabase JS"],
   [auth.includes("crypto.subtle.digest"), "邀请码在浏览器中做 SHA-256"],
   [migration.includes("unique check (slot in (1, 2))"), "数据库槽位唯一约束存在"],
   [migration.includes("before_user_created"), "注册前置 Hook 存在"],

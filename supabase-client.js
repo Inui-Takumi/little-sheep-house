@@ -1,4 +1,4 @@
-import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0/+esm";
+import { createClient } from "./assets/supabase-2.118.0.js";
 import { SUPABASE_CONFIG, hasSupabaseConfig } from "./supabase-config.js";
 
 export const isSupabaseConfigured = hasSupabaseConfig();

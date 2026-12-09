@@ -1,4 +1,4 @@
-import { isSupabaseConfigured, onStoredSessionCleared, signOutOfHouse, supabase } from "./supabase-client.js";
+import { isSupabaseConfigured, onStoredSessionCleared, signOutOfHouse, supabase } from "./supabase-client.js?v=2";
 import { createHouseEffects } from "./house-effects.js";
 import { createHouseDiary } from "./house-diary.js";
 

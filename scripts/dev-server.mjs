@@ -19,6 +19,7 @@ export const ADMIN_LOGIN = Object.freeze({ alias: "admin", authEmail: "admin@loc
 export function hasSupabaseConfig() { return true; }
 ` : null;
 const files = new Set(["index.html", "home.html", "house.html", "house.css", "house.js", "house-effects.js", "house-diary.js", "house-diary-bouquet.js", "house-diary.css", "auth.js", "auth-guard.js", "supabase-client.js", "supabase-config.js", "script.js", "auth.css", "styles.css", "background-music.mp3"]);
+files.add("assets/supabase-2.118.0.js");
 const mime = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8", ".jpg": "image/jpeg", ".webp": "image/webp", ".mp4": "video/mp4", ".mp3": "audio/mpeg" };
 const server = createServer(async (req, res) => {
   try {

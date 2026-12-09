@@ -1,5 +1,5 @@
 import { SUPABASE_CONFIG } from "./supabase-config.js";
-import { activateLoginSession, getLoginSession, isSupabaseConfigured, signOutOfHouse, siteRootUrl, supabase } from "./supabase-client.js";
+import { activateLoginSession, getLoginSession, isSupabaseConfigured, signOutOfHouse, siteRootUrl, supabase } from "./supabase-client.js?v=2";
 
 const panels = {
   login: document.getElementById("login-panel"),
@@ -19,6 +19,7 @@ const rememberLogin = document.getElementById("remember-login");
 const registerForm = document.getElementById("register-form");
 const forgotForm = document.getElementById("forgot-form");
 const recoveryForm = document.getElementById("recovery-form");
+const authForms = [loginForm, registerForm, forgotForm, recoveryForm];
 
 let registrationOpen = false;
 let initialSessionCheck;
@@ -61,7 +62,7 @@ function setBusy(form, busy) {
 function setServiceUnavailable() {
   serviceMessage.textContent = "登录服务还没有连接到 Supabase。请先完成项目配置，再开放这间小屋。";
   serviceMessage.hidden = false;
-  for (const form of [loginForm, registerForm, forgotForm, recoveryForm]) {
+  for (const form of authForms) {
     for (const element of form.elements) element.disabled = true;
   }
 }
@@ -310,7 +311,7 @@ recoveryForm.addEventListener("submit", async (event) => {
   }
 });
 
-async function boot() {
+export async function startAuth() {
   if (!isSupabaseConfigured) {
     setServiceUnavailable();
     return;
@@ -323,6 +324,9 @@ async function boot() {
     }
   });
 
+  serviceMessage.hidden = true;
+  for (const form of authForms) form.querySelector('button[type="submit"]').disabled = false;
+
   if (recoveryMode) {
     const { data } = await supabase.auth.getSession();
     selectPanel("recovery");
@@ -330,7 +334,7 @@ async function boot() {
     return;
   }
 
-  initialSessionCheck = goHomeIfSignedIn();
+  initialSessionCheck = goHomeIfSignedIn().catch(() => false);
   if (await initialSessionCheck) return;
   await refreshRegistrationStatus();
 
@@ -338,5 +342,3 @@ async function boot() {
   if (error === "session") showMessage("登录状态已经失效，请重新登录。", "error");
   if (error === "profile") showMessage("账号资料校验失败，请重新登录。", "error");
 }
-
-void boot();

@@ -8,7 +8,17 @@
   <meta name="description" content="全世界最聪明的小羊的专属网络小屋登录入口。">
   <title>登录 · 全世界最聪明的小羊的网络小屋</title>
   <link rel="stylesheet" href="./auth.css">
-  <script type="module" src="./auth.js"></script>
+  <script type="module">
+    const message = document.getElementById("service-message");
+    message.textContent = "正在加载登录服务…";
+    message.hidden = false;
+    import("./auth.js?v=2")
+      .then(({ startAuth }) => startAuth())
+      .catch(() => {
+        message.textContent = "登录服务未能加载，请刷新页面重试。";
+        message.hidden = false;
+      });
+  </script>
 </head>
 <body>
   <main class="auth-page">
@@ -46,6 +56,7 @@
       </div>
 
       <div class="service-message" id="service-message" role="alert" hidden></div>
+      <noscript><p class="service-message">请启用 JavaScript 后刷新页面，再登录小屋。</p></noscript>
       <div class="form-message" id="form-message" role="status" aria-live="polite" hidden></div>
 
       <div class="auth-tabs" id="auth-tabs" role="tablist" aria-label="登录或注册">
@@ -70,7 +81,7 @@
             <label class="remember-note"><input id="remember-login" type="checkbox" checked> 保持登录</label>
             <button class="text-button" id="forgot-button" type="button">忘记密码？</button>
           </div>
-          <button class="submit-button" type="submit">打开小屋 <span aria-hidden="true">→</span></button>
+          <button class="submit-button" type="submit" disabled>打开小屋 <span aria-hidden="true">→</span></button>
         </form>
       </section>
 
@@ -108,7 +119,7 @@
             <span>一次性邀请码</span>
             <input id="register-invite" name="invite" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="20" placeholder="SHEEP-XXXX-XXXX-XXXX" required>
           </label>
-          <button class="submit-button" type="submit">住进小屋 <span aria-hidden="true">♡</span></button>
+          <button class="submit-button" type="submit" disabled>住进小屋 <span aria-hidden="true">♡</span></button>
           <p class="form-footnote">注册成功后，请到邮箱完成确认再登录。</p>
         </form>
       </section>
@@ -134,7 +145,7 @@
             <span>邮箱</span>
             <input id="forgot-identifier" name="identifier" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="输入注册邮箱" required>
           </label>
-          <button class="submit-button" type="submit">发送重置邮件</button>
+          <button class="submit-button" type="submit" disabled>发送重置邮件</button>
         </form>
       </section>
 
@@ -154,7 +165,7 @@
             <span>确认新密码</span>
             <input id="recovery-confirm-password" name="confirmPassword" type="password" autocomplete="new-password" minlength="8" required>
           </label>
-          <button class="submit-button" type="submit">保存新密码</button>
+          <button class="submit-button" type="submit" disabled>保存新密码</button>
         </form>
       </section>
     </section>
